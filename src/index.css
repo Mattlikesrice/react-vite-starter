@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: #0000cc;
+  --color-brand-dark: #0000a3;
+  --color-navy: #0b1533;
+  --color-ink: #16213a;
+  --color-cream: #faf6ee;
+  --color-surface: #ffffff;
+  --color-tint: #edf0ff;
+  --color-accent: #d7261e;
+  --color-accent-text: #b42318;
+  --color-sun: #ffc72c;
+  --color-line: #e6dfd2;
+  --color-muted: #6b665b;
+  --color-success: #15703c;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream font-sans text-ink antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @apply font-display;
+}
+
+:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 2px;
+}
+
+.skip-link {
+  @apply absolute left-4 -top-20 z-[9999] rounded-b-lg bg-brand px-4 py-2.5 font-bold text-white no-underline transition-[top] duration-150;
+}
+
+.skip-link:focus {
+  @apply top-0;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
